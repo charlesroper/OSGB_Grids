@@ -33,7 +33,7 @@ means checking the data, as described below.
   `pip install duckdb`.
 - GDAL is optional, not assumed. `ogrinfo`/`ogr2ogr` may be absent. Install
   `gdal-bin`/`brew install gdal` only if needed and permitted.
-- Harness features (`ctx_*`, code indexes, ProjectMem) are optional. Use
+- Harness features (`ctx_*`, code indexes) are optional. Use
   them when present; never depend on them.
 - If a tool cannot be installed, do not block: use an available equivalent
   and say which one. If the environment cannot change at all (no network,
@@ -124,11 +124,5 @@ means checking the data, as described below.
   and `git diff --stat`.
 - Stage explicit paths. Do not use `git add -A`; a regenerated 93 MB file
   could slip in.
-- Do not commit `.codegraph/` or `.projectmem/`.
+- Do not commit `.codegraph/`.
 - Prefer one tile size per commit; list regenerated files in the message.
-
-## Memory
-
-- If ProjectMem is configured, log data gotchas, coordinate fixes, and
-  decisions there. Otherwise record them in `README.md` or the commit
-  message.
