@@ -1,6 +1,10 @@
 OSGB Grids
 ==========
 
+> [!NOTE]
+> This repository has been superseded by [OSGB Grids Plus](https://github.com/charlesroper/OSGB_Grids_Plus).
+> New work and releases are in OSGB Grids Plus, which provides enriched British National Grid tiles and monthly GeoParquet and GeoPackage releases. This repository remains available for reference.
+
 Polygon tiles covering Great Britain on the Ordnance Survey National Grid,
 at seven tile sizes from 100 km to 1 km. Each size is complete in three
 formats: GeoJSON in WGS84 (EPSG:4326), Shapefile in OSGB 1936 / British
