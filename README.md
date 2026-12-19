@@ -31,6 +31,31 @@ Each tile size has one GeoJSON file in `GeoJSON/`, one Shapefile set in
 
 A Shapefile set is `.shp .shx .dbf .prj .cpg .qpj`. Keep the parts together.
 
+Install terrio
+--------------
+
+Install terrio with the native installer for your platform:
+
+> [!WARNING]
+> Read `install.sh` or `install.ps1` before you run the installer. The installer runs remote code with your user permissions.
+
+- On Linux or macOS, run:
+
+  ```bash
+  curl -LsSf https://terrio.opengeos.org/install.sh | sh
+  ```
+
+- On Windows, run this command in PowerShell:
+
+  ```powershell
+  powershell -ExecutionPolicy ByPass -c "irm https://terrio.opengeos.org/install.ps1 | iex"
+  ```
+
+- On other platforms, run `pip install terrio` or `uv tool install terrio`.
+
+Run the installer again to update terrio to the latest release. Run
+`terrio --version` to verify the installation.
+
 GeoParquet
 ----------
 
@@ -49,8 +74,11 @@ COPY (
 "
 ```
 
-Change `1km` to any tile size. terrio and GDAL write SNAPPY only; DuckDB
-is used here for ZSTD.
+Change `1km` to any tile size. Current terrio (0.14.2) can also write
+ZSTD GeoParquet: add `--lco COMPRESSION=ZSTD` and
+`--lco WRITE_COVERING_BBOX=NO` to match these files (terrio's default
+compression is SNAPPY, and it adds a `geometry_bbox` column). The files
+here were written with DuckDB, as above.
 
 25km tile references
 --------------------
